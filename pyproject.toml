@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "soibench"
+version = "0.1.0"
+description = "Benchmarking Fine-Grained Discriminative Text Guidance for Tracking under Similar-Object Interference"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.21",
+    "pillow>=9.0",
+]
+
+[project.optional-dependencies]
+api = ["openai>=1.0", "tqdm>=4.60"]
+torch = ["torch>=2.0"]
+yaml = ["pyyaml>=6.0"]
+dev = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+include = ["soibench*", "adapters*"]

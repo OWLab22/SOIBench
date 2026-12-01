@@ -1,0 +1,105 @@
+# Canonical SOIBench Evaluation & Diagnostic Protocols
+# Paper: "SOIBench: Benchmarking Fine-Grained Discriminative Text Guidance
+#         for Tracking under Similar-Object Interference" (arXiv:2508.09524)
+
+benchmark:
+  name: SOIBench
+  canonical_sequences: 253
+  manifest: configs/sequence_manifest_253.csv
+  sources:
+    lasot: 173
+    tnl2k: 50
+    mgit: 30
+  annotated_soi_frames_raw: 13964
+  annotated_soi_frames_unique: 13962
+  grounding_keyframes: 5560
+  ordinal_cue_keyframes: 396
+
+evaluation:
+  ope:
+    protocol: pytracking-ope-v1
+    overlap_bins: 21          # 0.00 : 0.05 : 1.00 (strict overlap > thresh)
+    precision_threshold_px: 20
+    norm_precision_threshold: 0.20
+    exclude_invalid_frames: false
+  soi_frames:
+    invalid_frame_iou: 0.0
+    bootstrap_replicates: 5000
+    bootstrap_seed: 20261002
+    ci_level: 0.95
+    estimators: [sequence_balanced, frame_weighted]
+
+vlt_text_protocols:
+  original:
+    archive_name: orgnlp
+    description: Source dataset initial sequence-level description only.
+    levels: []
+    noise_ratio: 0.0
+  soi:
+    archive_name: soinlp
+    description: Four-level hierarchical dynamic text (L1/L2 persistent, L3 60f, L4 30f).
+    levels: [1, 2, 3, 4]
+    lifetimes: {1: null, 2: null, 3: 60, 4: 30}
+    noise_ratio: 0.0
+  minus_l4:
+    archive_name: l123
+    description: Identical to soi with L4 discriminative cues removed (L1-L3 only).
+    levels: [1, 2, 3]
+    lifetimes: {1: null, 2: null, 3: 60, 4: 0}
+    noise_ratio: 0.0
+  soi_rt:
+    archive_name: realtime
+    description: Keyframe-only transient text (all lifetimes = 0, fallback to original).
+    levels: [1, 2, 3, 4]
+    lifetimes: {1: 0, 2: 0, 3: 0, 4: 0}
+    noise_ratio: 0.0
+  n30:
+    archive_name: noise_30per
+    description: Seeded 30% non-space character corruption applied to active SOI text.
+    levels: [1, 2, 3, 4]
+    lifetimes: {1: null, 2: null, 3: 60, 4: 30}
+    noise_ratio: 0.30
+  n50:
+    archive_name: noise_50per
+    description: Seeded 50% non-space character corruption applied to active SOI text.
+    levels: [1, 2, 3, 4]
+    lifetimes: {1: null, 2: null, 3: 60, 4: 30}
+    noise_ratio: 0.50
+  n70:
+    archive_name: noise_70per
+    description: Seeded 70% non-space character corruption applied to active SOI text.
+    levels: [1, 2, 3, 4]
+    lifetimes: {1: null, 2: null, 3: 60, 4: 30}
+    noise_ratio: 0.70
+  n90:
+    archive_name: noise_90per
+    description: Seeded 90% non-space character corruption applied to active SOI text.
+    levels: [1, 2, 3, 4]
+    lifetimes: {1: null, 2: null, 3: 60, 4: 30}
+    noise_ratio: 0.90
+
+mllm_sr:
+  trigger:
+    policy: soi_confdrop_peakrise
+    min_frame: 1
+    cooldown: 0
+    confidence_drop_threshold: 0.15
+    second_peak_rise_threshold: 0.05
+    second_peak_abs_threshold: 0.05
+    peak_ratio_threshold: 0.70
+    peak_rel_threshold: 0.65
+    peak_abs_threshold: 0.05
+  text:
+    preset: soi
+    active_window_frames: 30
+    fallback_to_original: false
+  grounding:
+    default_model: Qwen/Qwen3-VL-32B-Instruct
+    coordinate_system: normalized_0_1000
+    temperature: 0.0
+    max_tokens: 64
+
+oim:
+  iou_threshold: 0.5
+  fill_color_rgb: [128, 128, 128]
+  protect_ground_truth_target: true

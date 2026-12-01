@@ -1,13 +1,15 @@
-.DS_Store
+# Python
 __pycache__/
-*.pyc
-*.pyo
-.vscode/
-.idea/
-*.pth
-*.pt
-*.ckpt
-*.tar.gz
-*.zip
-logs/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Local outputs & caches
 outputs/
+cache/
+records/
+.DS_Store
+.env
