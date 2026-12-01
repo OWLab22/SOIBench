@@ -1,0 +1,422 @@
+[
+  {
+    "id": "penguin",
+    "title_en": "Penguins on Glacier",
+    "title_zh": "冰川企鹅群",
+    "source": "LaSOT",
+    "original_en": "white bird walking on the among other birds",
+    "original_zh": "在鸟群中行走的白色鸟（源序列原始描述）",
+    "frames": [
+      {
+        "frame": "#131",
+        "img": "assets/cases_raw/raw_l4_penguin_131.webp",
+        "l1_en": "On the open glacier.",
+        "l2_en": "A penguin with a white belly and a black head.",
+        "l3_en": "Standing with its head turned to the left of the screen.",
+        "l4_en": "The target is on the right side of the screen; two highly similar penguins stand on the left, closer to the camera.",
+        "l1_zh": "在开阔的冰川上。",
+        "l2_zh": "一只白腹黑头的企鹅。",
+        "l3_zh": "站立且头部转向画面左侧。",
+        "l4_zh": "目标位于画面右侧；左侧靠近镜头处站着两只外观高度相似的企鹅。",
+        "why_en": "All three penguins share identical appearance (L2) and posture (L3); only L4 specifies right-side placement vs. the two closer look-alikes.",
+        "why_zh": "画面中三只企鹅外观与姿态几乎一致，L1–L3 无法区分，唯独 L4 指明“画面右侧、左侧两只更近”的唯一位置关系。",
+        "gt": [
+          60.42,
+          44.44,
+          6.46,
+          25.93
+        ]
+      },
+      {
+        "frame": "#2070",
+        "img": "assets/cases_raw/raw_l4_penguin_2070.webp",
+        "l1_en": "On the open glacier.",
+        "l2_en": "A penguin with a white belly and a black head.",
+        "l3_en": "Standing with its head turned to the lower right, looking down at the ice.",
+        "l4_en": "The target is the third penguin from the left. Two highly similar penguins are on its left, and another highly similar penguin is on its right.",
+        "l1_zh": "在开阔的冰川上。",
+        "l2_zh": "一只白腹黑头的企鹅。",
+        "l3_zh": "站立且低头看向右下方冰面。",
+        "l4_zh": "目标是从左往右数第三只企鹅；其左侧有两只高度相似的企鹅，右侧还有一只高度相似的企鹅。",
+        "why_en": "As the flock reorganizes into a row of four, L4 updates to an exact ordinal cue ('third from the left') with left/right neighbor counts.",
+        "why_zh": "企鹅排成一列后，L4 动态更新为精确序数线索（左数第三只）与左右近邻计数。",
+        "gt": [
+          39.38,
+          36.67,
+          14.37,
+          61.85
+        ]
+      },
+      {
+        "frame": "#3707",
+        "img": "assets/cases_raw/raw_l4_penguin_3707.webp",
+        "l1_en": "On the open glacier.",
+        "l2_en": "A penguin with a white belly and a black head.",
+        "l3_en": "Standing and facing the left of the screen.",
+        "l4_en": "The target is the second penguin from the right, partly occluded by another penguin. Three highly similar penguins are on its left, and another is on its right.",
+        "l1_zh": "在开阔的冰川上。",
+        "l2_zh": "一只白腹黑头的企鹅。",
+        "l3_zh": "站立并朝向画面左侧。",
+        "l4_zh": "目标是从右往左数第二只企鹅，被另一只企鹅部分遮挡；左侧有三只相似企鹅，右侧有一只。",
+        "why_en": "Under partial occlusion in a 5-penguin group, L4 combines right-to-left order with occlusion context to disambiguate the overlapping pair.",
+        "why_zh": "五只企鹅出现部分遮挡时，L4 结合右数第二与遮挡关系精确锁定目标。",
+        "gt": [
+          58.54,
+          45.19,
+          5.21,
+          28.52
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sheep",
+    "title_en": "Flock of Sheep",
+    "title_zh": "草地羊群（Motivation 案例）",
+    "source": "LaSOT",
+    "original_en": "sheep playing with other sheep on the grass",
+    "original_zh": "在草地上与其他羊玩耍的羊（源序列原始描述）",
+    "frames": [
+      {
+        "frame": "#116",
+        "img": "assets/cases_raw/raw_l4_sheep_116.webp",
+        "l1_en": "on a meadow",
+        "l2_en": "a white sheep",
+        "l3_en": "Standing still with its head to the right",
+        "l4_en": "The target is in the center of the screen, between two black sheep. The black sheep on the left blocks one of its feet, and there is a similar height sheep on the right.",
+        "l1_zh": "在草地上",
+        "l2_zh": "一只白羊",
+        "l3_zh": "静止站立，头朝右侧",
+        "l4_zh": "目标位于画面中央、两只黑羊之间；左侧黑羊遮挡了它的一只脚，右侧有一只身高相近的白羊。",
+        "why_en": "Two identical white lambs stand side by side; L4 anchors the target between the two black sheep and notes the occluded leg.",
+        "why_zh": "两只几乎一样的白羊并排站立，L4 借助两侧黑羊与腿部遮挡关系唯一指代目标。",
+        "gt": [
+          31.02,
+          38.33,
+          29.22,
+          43.47
+        ]
+      },
+      {
+        "frame": "#1403",
+        "img": "assets/cases_raw/raw_l4_sheep_1403.webp",
+        "l1_en": "on a meadow",
+        "l2_en": "a white sheep",
+        "l3_en": "Standing with head to the left",
+        "l4_en": "The target is located in the center of the screen, the third sheep from left to right, and there is a highly similar sheep to the left",
+        "l1_zh": "在草地上",
+        "l2_zh": "一只白羊",
+        "l3_zh": "站立且头朝左侧",
+        "l4_zh": "目标位于画面中央，从左往右数第三只羊，其左侧紧邻一只高度相似的白羊。",
+        "why_en": "L1 & L2 never change across 1,287 frames, while L4 adapts immediately to the new left-to-right flock order.",
+        "why_zh": "跨越 1,287 帧后 L1/L2 几乎不变，而 L4 随干扰布局实时切换为“左数第三只”。",
+        "gt": [
+          35.31,
+          39.17,
+          24.3,
+          44.31
+        ]
+      },
+      {
+        "frame": "#1974",
+        "img": "assets/cases_raw/raw_l4_sheep_1974.webp",
+        "l1_en": "on a meadow",
+        "l2_en": "a white sheep",
+        "l3_en": "Heading to the left, moving to the left",
+        "l4_en": "The target is located in the center of the screen, the second sheep from left to right, and to the left is a sheep with a similar height facing away from the camera.",
+        "l1_zh": "在草地上",
+        "l2_zh": "一只白羊",
+        "l3_zh": "朝左行进，向左移动",
+        "l4_zh": "目标位于画面中央，从左往右数第二只羊；左侧有一只同等高度、背对镜头的白羊。",
+        "why_en": "Contrasts both ordinal position ('second from left') and competitor orientation ('facing away from the camera').",
+        "why_zh": "同时利用序数位置（左数第二）与干扰物朝向（背对镜头）将两只白羊清晰分离。",
+        "gt": [
+          30.86,
+          35.83,
+          35.16,
+          41.53
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pig",
+    "title_en": "Animated Pink Pig",
+    "title_zh": "动画粉色小猪一家",
+    "source": "MGIT",
+    "original_en": "A pink cartoon pig wearing red clothes talks to her family members on the grassland. ...",
+    "original_zh": "穿红衣的粉色卡通小猪在草地上与家人交谈……（长视频故事级描述）",
+    "frames": [
+      {
+        "frame": "#308",
+        "img": "assets/cases_raw/raw_l4_pig_308.webp",
+        "l1_en": "In an animated scene.",
+        "l2_en": "A pink cartoon pig.",
+        "l3_en": "Sitting in the back of a red car.",
+        "l4_en": "The target is at the center left of the screen, its lower body occluded by the car. Three similar pink pigs are on its right.",
+        "l1_zh": "在动画场景中。",
+        "l2_zh": "一只粉色卡通小猪。",
+        "l3_zh": "坐在红色小汽车后座。",
+        "l4_zh": "目标位于画面中偏左，下半身被车身遮挡；其右侧有三只相似的粉色小猪。",
+        "why_en": "Story-level MGIT text cannot pick which of the four pink pigs inside the car is the target; L4 pins down seat position and neighbor count.",
+        "why_zh": "MGIT 原有故事级描述无法区分车内四只同款小猪，L4 明确指出中偏左座位与右侧三只同类。",
+        "gt": [
+          39.77,
+          56.11,
+          3.67,
+          7.22
+        ]
+      },
+      {
+        "frame": "#2375",
+        "img": "assets/cases_raw/raw_l4_pig_2375.webp",
+        "l1_en": "In an animated scene.",
+        "l2_en": "A pink cartoon pig.",
+        "l3_en": "Standing and facing left.",
+        "l4_en": "The target is on the right side of the screen, with two similar pink pigs on its right and a pink pig wearing glasses on its left.",
+        "l1_zh": "在动画场景中。",
+        "l2_zh": "一只粉色卡通小猪。",
+        "l3_zh": "站立并朝向左侧。",
+        "l4_zh": "目标位于画面右侧，右侧有两只相似的粉猪，左侧有一只戴眼镜的粉猪。",
+        "why_en": "Uses a distinctive reference distractor ('pink pig wearing glasses on its left') to uniquely identify the target.",
+        "why_zh": "借助左侧“戴眼镜的粉猪”这一参照实体，精准锁定目标实例。",
+        "gt": [
+          78.59,
+          63.47,
+          8.05,
+          19.58
+        ]
+      },
+      {
+        "frame": "#6530",
+        "img": "assets/cases_raw/raw_l4_pig_6530.webp",
+        "l1_en": "In a game scene.",
+        "l2_en": "A pink cartoon pig.",
+        "l3_en": "Standing and looking towards the white rabbit in armor.",
+        "l4_en": "The target is at the top of the castle tower, its body hidden behind the battlement. Two similar pink pigs are on its left and another on its right.",
+        "l1_zh": "在游戏动画场景中。",
+        "l2_zh": "一只粉色卡通小猪。",
+        "l3_zh": "站立并看向穿盔甲的白兔。",
+        "l4_zh": "目标位于城堡塔顶、身体藏在城垛后方；左侧有两只相似粉猪，右侧还有一只。",
+        "why_en": "When the outfit is hidden behind the castle battlement, L2 ('pink cartoon pig') matches every character—only L4 resolves identity.",
+        "why_zh": "衣服被城垛遮挡后所有角色都退化为“粉猪头”，仅靠 L4 的左右计数能唯一判别。",
+        "gt": [
+          35.08,
+          56.67,
+          11.02,
+          27.92
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cloak",
+    "title_en": "Red-Cloak Character",
+    "title_zh": "红披风游戏角色",
+    "source": "TNL2K",
+    "original_en": "the whole body of the man who is holding hammer",
+    "original_zh": "手握锤子的男子全身（TNL2K 原始描述）",
+    "frames": [
+      {
+        "frame": "#1",
+        "img": "assets/cases_raw/raw_l4_cloak_1.webp",
+        "l1_en": "In a game scene.",
+        "l2_en": "A man wearing a red cloak.",
+        "l3_en": "Standing sideways.",
+        "l4_en": "The target is on the left side of the screen, with two similar-looking people on the right.",
+        "l1_zh": "在游戏场景中。",
+        "l2_zh": "一名身穿红披风的男子。",
+        "l3_zh": "侧身站立。",
+        "l4_zh": "目标位于画面左侧，右侧有两名外观相近的人物。",
+        "why_en": "TNL2K original text mentions a hammer that is barely visible in dark combat scenes; L4 clarifies screen side relative to nearby fighters.",
+        "why_zh": "原始描述提到的“锤子”在暗光画面中极不清晰，L4 通过与右侧人物的相对位置稳定锚定目标。",
+        "gt": [
+          25.78,
+          17.5,
+          18.75,
+          82.22
+        ]
+      },
+      {
+        "frame": "#178",
+        "img": "assets/cases_raw/raw_l4_cloak_178.webp",
+        "l1_en": "In a game scene.",
+        "l2_en": "A man wearing a red cloak.",
+        "l3_en": "In mid-air.",
+        "l4_en": "The target is on the left side of the screen, with a similar-looking person on the lower right.",
+        "l1_zh": "在游戏场景中。",
+        "l2_zh": "一名身穿红披风的男子。",
+        "l3_zh": "处于半空中。",
+        "l4_zh": "目标位于画面左侧，右下方有一名外观相似的人物。",
+        "why_en": "Fast camera motion changes competitor positions rapidly; L4 updates to contrast against the lower-right distractor.",
+        "why_zh": "高速打斗镜头下干扰物位移剧烈，L4 实时对照右下方人物。",
+        "gt": [
+          35.55,
+          37.92,
+          15.55,
+          46.94
+        ]
+      },
+      {
+        "frame": "#377",
+        "img": "assets/cases_raw/raw_l4_cloak_377.webp",
+        "l1_en": "In a game scene.",
+        "l2_en": "A man wearing a red cloak.",
+        "l3_en": "Facing away from the camera.",
+        "l4_en": "The target is on the left side of the screen, with a similar-looking person in the lower left corner.",
+        "l1_zh": "在游戏场景中。",
+        "l2_zh": "一名身穿红披风的男子。",
+        "l3_zh": "背对镜头。",
+        "l4_zh": "目标位于画面左侧，左下角有一名外观相似的人物。",
+        "why_en": "Separates the target from a closely positioned character entering from the lower-left corner.",
+        "why_zh": "将目标与从画面左下角切入的近距离相似人物明确区隔。",
+        "gt": [
+          32.42,
+          30.56,
+          16.64,
+          69.17
+        ]
+      }
+    ]
+  },
+  {
+    "id": "robot",
+    "title_en": "Robot Tournament",
+    "title_zh": "桌面对抗机器人",
+    "source": "LaSOT",
+    "original_en": "gray robot fighting with other robots on white table",
+    "original_zh": "白色桌面上与其他机器人格斗的灰色机器人（源序列原始描述）",
+    "frames": [
+      {
+        "frame": "#163",
+        "img": "assets/cases_raw/raw_l4_robot_163.webp",
+        "l1_en": "On a robot tournament table",
+        "l2_en": "a black robot",
+        "l3_en": "sitting on table",
+        "l4_en": "The target is between two black robots, with a silver robot below it",
+        "l1_zh": "在机器人比赛桌面上",
+        "l2_zh": "一个黑色机器人",
+        "l3_zh": "坐在桌面上",
+        "l4_zh": "目标位于两个黑色机器人之间，下方有一个银色机器人。",
+        "why_en": "Seven near-identical dark humanoid robots crowd the arena; L4 triangulates the target using two flanking black robots and the silver one below.",
+        "why_zh": "赛桌上聚集七台外观高度雷同的黑色人形机器人，L4 用左右黑机器人与下方银机器人构成三角定位。",
+        "gt": [
+          34.06,
+          5.28,
+          12.34,
+          28.33
+        ]
+      },
+      {
+        "frame": "#1160",
+        "img": "assets/cases_raw/raw_l4_robot_1160.webp",
+        "l1_en": "On a robot tournament table",
+        "l2_en": "A black and silver robot",
+        "l3_en": "Standing on the table with its feet apart",
+        "l4_en": "The target is located at the lower left of the lying silver robot. There is a black robot that glows purple directly to its right, and there is a black robot to its left.",
+        "l1_zh": "在机器人比赛桌面上",
+        "l2_zh": "一个黑银相间的机器人",
+        "l3_zh": "双脚分开站立在桌面上",
+        "l4_zh": "目标位于倒地银色机器人的左下方；其正右侧有一个发紫光的黑色机器人，左侧还有一个黑色机器人。",
+        "why_en": "Leverages subtle transient details (a lying silver robot and a purple-glowing neighbor) that static sequence text never captures.",
+        "why_zh": "捕捉“倒地银机器人”与“右侧发紫光黑机器人”等瞬态判别线索，远超静态序列级描述。",
+        "gt": [
+          29.69,
+          38.06,
+          12.66,
+          46.94
+        ]
+      },
+      {
+        "frame": "#2006",
+        "img": "assets/cases_raw/raw_l4_robot_2006.webp",
+        "l1_en": "On a robot tournament table",
+        "l2_en": "A black and silver robot",
+        "l3_en": "Standing on the table with its feet apart",
+        "l4_en": "The target is to the left of the squatting silver robot, and there is a black robot standing bent over to the lower left.",
+        "l1_zh": "在机器人比赛桌面上",
+        "l2_zh": "一个黑银相间的机器人",
+        "l3_zh": "双脚分开站立在桌面上",
+        "l4_zh": "目标位于蹲姿银色机器人的左侧，左下方有一台弯腰站立的黑色机器人。",
+        "why_en": "Relies on neighboring posture cues ('squatting silver robot', 'bent over to the lower left') to resolve dense clutter.",
+        "why_zh": "在密集拥挤场景中借助邻居姿态（蹲姿银机器人、弯腰黑机器人）完成身份消歧。",
+        "gt": [
+          27.34,
+          30.28,
+          13.28,
+          36.94
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bus",
+    "title_en": "Red Bus in Traffic",
+    "title_zh": "道路红白客车车流",
+    "source": "LaSOT",
+    "original_en": "red bus running on the road",
+    "original_zh": "行驶在公路上的红色大巴（源序列原始描述）",
+    "frames": [
+      {
+        "frame": "#133",
+        "img": "assets/cases_raw/raw_l4_bus_133.webp",
+        "l1_en": "on the road",
+        "l2_en": "a red bus",
+        "l3_en": "Facing the camera",
+        "l4_en": "The target is on the right side of the screen, the third vehicle from left to right, and is mostly obscured by a bus with a yellow and red body.",
+        "l1_zh": "在公路上",
+        "l2_zh": "一辆红色大巴",
+        "l3_zh": "朝向镜头",
+        "l4_zh": "目标位于画面右侧，从左往右数第三辆车，且大部分被一辆黄红相间的客车遮挡。",
+        "why_en": "Target area is tiny (<1% of frame) and heavily occluded behind look-alike buses; L4 combines ordinal rank with the occluding bus color.",
+        "why_zh": "小目标（面积不足画面 1%）且严重被同款大巴遮挡，L4 结合左数第三与遮挡物颜色精确定位。",
+        "gt": [
+          67.19,
+          39.17,
+          3.67,
+          9.17
+        ]
+      },
+      {
+        "frame": "#295",
+        "img": "assets/cases_raw/raw_l4_bus_295.webp",
+        "l1_en": "on the road",
+        "l2_en": "a red bus",
+        "l3_en": "Driving with its back to the camera",
+        "l4_en": "The target is to the right of the center of the screen, fourth from the left, and is partially obscured by a white and red bus.",
+        "l1_zh": "在公路上",
+        "l2_zh": "一辆红色大巴",
+        "l3_zh": "背对镜头行驶",
+        "l4_zh": "目标位于画面中偏右，从左数第四辆车，被一辆白红客车部分遮挡。",
+        "why_en": "A much larger red bus dominates the left foreground; without L4 ('fourth from the left'), trackers immediately snap onto the foreground bus.",
+        "why_zh": "画面左侧前景有一辆醒目的大红客车，若去掉 L4，跟踪器极易直接跳漂至前景大巴。",
+        "gt": [
+          57.03,
+          33.33,
+          5.47,
+          11.11
+        ]
+      },
+      {
+        "frame": "#1117",
+        "img": "assets/cases_raw/raw_l4_bus_1117.webp",
+        "l1_en": "on the road",
+        "l2_en": "a red bus",
+        "l3_en": "Driving with its back to the camera",
+        "l4_en": "The target is on the far left side of the screen, partially obscured by a yellow bus.",
+        "l1_zh": "在公路上",
+        "l2_zh": "一辆红色大巴",
+        "l3_zh": "背对镜头行驶",
+        "l4_zh": "目标位于画面最左侧，被一辆黄色客车部分遮挡。",
+        "why_en": "Demonstrates smooth spatial tracking across a long traffic maneuver as the target shifts from far-right to far-left.",
+        "why_zh": "展示长时序车流变道过程中目标从最右切至最左时 L4 的动态跟踪与遮挡刻画。",
+        "gt": [
+          4.69,
+          22.22,
+          20.31,
+          25.28
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOIBench — Benchmarking Fine-Grained Discriminative Text Guidance for Tracking under Similar-Object Interference</title>
+  <meta name="description" content="SOIBench: 253 sequences, 13,964 tracker-mined SOI frames, 5,560 keyframes with L1–L4 discriminative descriptions, MLLM-SR baseline, and human–MLLM ordinal grounding analysis." />
+  <meta property="og:title" content="SOIBench — Fine-Grained Discriminative Text Guidance for Tracking under Similar-Object Interference" />
+  <meta property="og:image" content="assets/figures/fig_motivation.webp" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>SOIBench</span>
+        <span class="brand-pill">arXiv:2508.09524</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Section navigation">
+        <a href="#overview" data-i18n="nav.overview">Overview</a>
+        <a href="#benchmark" data-i18n="nav.benchmark">SOIBench</a>
+        <a href="#results" data-i18n="nav.results">Key Results</a>
+        <a href="#cases" data-i18n="nav.cases">Case Replay</a>
+        <a href="#grounding" data-i18n="nav.grounding">Ordinal Challenge</a>
+        <a href="#resources" data-i18n="nav.resources">Resources</a>
+      </nav>
+
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="zh">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero" id="overview">
+      <div class="container">
+        <div class="hero-center">
+          <div class="venue-badge" data-i18n="hero.badge">
+            Preprint · arXiv:2508.09524
+          </div>
+
+          <h1 data-i18n="hero.title">
+            Benchmarking Fine-Grained Discriminative Text Guidance for Tracking under Similar-Object Interference
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            Following a target among look-alike objects is a problem of identity, not only of appearance. Language helps trackers resist similar-object interference when bound to one instance and written into their state.
+          </p>
+
+          <div class="authors-list">
+            <span class="author-item">Yipei Wang<sup>1,2†</sup></span>
+            <span class="author-item">Shiyu Hu<sup>3†</sup></span>
+            <span class="author-item">Hongfei Ma<sup>1</sup></span>
+            <span class="author-item">Yiping Ma<sup>4</sup></span>
+            <span class="author-item">Xu-Cheng Yin<sup>1</sup></span>
+            <span class="author-item"><a href="mailto:xinzhao@ustb.edu.cn">Xin Zhao</a><sup>1*</sup></span>
+          </div>
+
+          <div class="affiliations">
+            <span><sup>1</sup> <span data-i18n="hero.aff1">USTB</span></span>
+            <span><sup>2</sup> <span data-i18n="hero.aff2">Southeast University</span></span>
+            <span><sup>3</sup> <span data-i18n="hero.aff3">Nanyang Technological University</span></span>
+            <span><sup>4</sup> <span data-i18n="hero.aff4">East China Normal University</span></span>
+          </div>
+
+          <div class="author-notes" data-i18n="hero.notes">
+            † Equal contribution · * Corresponding author: xinzhao@ustb.edu.cn
+          </div>
+
+          <!-- Clean Single-Row Action Bar -->
+          <div class="action-bar">
+            <a id="btn-arxiv" class="btn btn-primary" href="https://arxiv.org/html/2508.09524v1" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="hero.btn.arxiv">arXiv Paper</span>
+              <span class="btn-tag">2508.09524</span>
+            </a>
+
+            <a id="btn-github" class="btn btn-muted" href="#resources" data-pending="github">
+              <span data-i18n="hero.btn.code">Code</span>
+              <span class="btn-tag" data-i18n="hero.btn.soon">Soon</span>
+            </a>
+
+            <a id="btn-dataset" class="btn btn-muted" href="#resources" data-pending="baidu">
+              <span data-i18n="hero.btn.dataset">Dataset</span>
+              <span class="btn-tag" data-i18n="hero.btn.soon">Soon</span>
+            </a>
+
+            <a class="btn btn-accent" href="#explorer" data-i18n="hero.btn.demo">Interactive Demos</a>
+            <a class="btn" href="#citation" data-i18n="hero.btn.bibtex">BibTeX</a>
+          </div>
+        </div>
+
+        <!-- Unified 4-Column Metric Strip -->
+        <div class="metric-ribbon">
+          <div class="metric-cell">
+            <div class="metric-num">18 / 18</div>
+            <div class="metric-label" data-i18n="kpi.1.label">OIM Diagnostic Gains</div>
+            <div class="metric-sub" data-i18n="kpi.1.desc">+0.69 to +4.35 AUC on LaSOT</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-num">13,964</div>
+            <div class="metric-label" data-i18n="kpi.2.label">Mined SOI Frames</div>
+            <div class="metric-sub" data-i18n="kpi.2.desc">253 videos · 5,560 L1–L4 keyframes</div>
+          </div>
+          <div class="metric-cell is-pos">
+            <div class="metric-num">+0.86 vs +0.05</div>
+            <div class="metric-label" data-i18n="kpi.3.label">MLLM-SR vs. VLT ΔAUC</div>
+            <div class="metric-sub" data-i18n="kpi.3.desc">10/10 up vs. 7/7 split</div>
+          </div>
+          <div class="metric-cell is-warn">
+            <div class="metric-num">0.136 → 0.283</div>
+            <div class="metric-label" data-i18n="kpi.4.label">Ordinal Grounding Gap</div>
+            <div class="metric-sub" data-i18n="kpi.4.desc">Human 0.846 vs. MLLM ≤0.563</div>
+          </div>
+        </div>
+
+        <!-- Redesigned Top-Venue Web Teaser Fig. 1 -->
+        <figure class="figure-block" id="teaser-fig-root"></figure>
+      </div>
+    </section>
+
+    <!-- Abstract & 3 Principles from OIM -->
+    <section class="section section-alt" id="problem">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow" data-i18n="prob.eyebrow">01 · Motivation &amp; Diagnosis</div>
+          <h2 class="section-title" data-i18n="prob.title">Identity Ambiguity &amp; Three Principles for Practical Guidance</h2>
+        </div>
+
+        <p class="abstract-body" data-i18n="abstract.body"></p>
+
+        <div class="principles-grid">
+          <div class="principle-card">
+            <span class="principle-num" data-i18n="oim.p1.tag">Principle 01</span>
+            <h3 data-i18n="oim.p1.title">No Ground Truth at Test Time</h3>
+            <p data-i18n="oim.p1.desc"></p>
+          </div>
+          <div class="principle-card">
+            <span class="principle-num" data-i18n="oim.p2.tag">Principle 02</span>
+            <h3 data-i18n="oim.p2.title">Bind Positively to One Instance</h3>
+            <p data-i18n="oim.p2.desc"></p>
+          </div>
+          <div class="principle-card">
+            <span class="principle-num" data-i18n="oim.p3.tag">Principle 03</span>
+            <h3 data-i18n="oim.p3.title">Write Back into Tracker State</h3>
+            <p data-i18n="oim.p3.desc"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOIBench Benchmark + L1-L4 Interactive Explorer -->
+    <section class="section" id="benchmark">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow" data-i18n="bench.eyebrow">02 · The SOIBench Benchmark</div>
+          <h2 class="section-title" data-i18n="bench.title">Tracker-Mined Interference &amp; Four-Level Discriminative Text</h2>
+          <p class="section-lead" data-i18n="bench.lead"></p>
+        </div>
+
+        <figure class="figure-block">
+          <div class="figure-img-wrap" data-lightbox="assets/figures/fig_soibench_construction.webp" data-caption-key="bench.pipe.cap">
+            <img src="assets/figures/fig_soibench_construction.webp" alt="SOIBench construction pipeline" />
+            <span class="zoom-pill" data-i18n="fig.zoom_hint">Click to zoom</span>
+          </div>
+          <figcaption class="figure-caption" data-i18n="bench.pipe.cap"></figcaption>
+        </figure>
+
+        <!-- Demo 1: L1-L4 Explorer -->
+        <div class="demo-panel" id="explorer">
+          <div class="demo-header">
+            <div>
+              <h3 data-i18n="exp1.title">Interactive Explorer · L1–L4 Hierarchical Text</h3>
+              <p data-i18n="exp1.subtitle"></p>
+            </div>
+          </div>
+          <div id="l4-explorer-root"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MLLM-SR & Focused 3-Tab Key Results -->
+    <section class="section section-alt" id="results">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow" data-i18n="res.eyebrow">03 · Paradigm &amp; Key Findings</div>
+          <h2 class="section-title" data-i18n="res.title">Explicit State Rectification (MLLM-SR) vs. Implicit VLT Fusion</h2>
+          <p class="section-lead" data-i18n="res.lead"></p>
+        </div>
+
+        <figure class="figure-block">
+          <div class="figure-img-wrap" data-lightbox="assets/figures/fig_mllm_sr.webp" data-caption-key="res.fig.cap">
+            <img src="assets/figures/fig_mllm_sr.webp" alt="MLLM-SR paradigm compared to conventional VLT" />
+            <span class="zoom-pill" data-i18n="fig.zoom_hint">Click to zoom</span>
+          </div>
+          <figcaption class="figure-caption" data-i18n="res.fig.cap"></figcaption>
+        </figure>
+
+        <!-- Demo 2: Streamlined 3-Tab Key Results -->
+        <div class="demo-panel">
+          <div class="demo-header">
+            <div>
+              <h3 data-i18n="board.title">Core Empirical Findings</h3>
+              <p data-i18n="board.subtitle"></p>
+            </div>
+          </div>
+          <div id="metrics-board-root"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curated 4-Case Intervention Replay -->
+    <section class="section" id="cases">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow" data-i18n="cases.eyebrow">04 · Single-Event Case Replay</div>
+          <h2 class="section-title" data-i18n="cases.title">How One Intervention Changes Tracking</h2>
+          <p class="section-lead" data-i18n="cases.subtitle"></p>
+        </div>
+
+        <div class="demo-panel" style="margin-top:0;">
+          <div id="case-player-root"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Human vs MLLM Ordinal Grounding Challenge -->
+    <section class="section section-alt" id="grounding">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow" data-i18n="ground.eyebrow">05 · Remaining Bottleneck</div>
+          <h2 class="section-title" data-i18n="ground.title">Can You Beat Top MLLMs on Ordinal Spatial Cues?</h2>
+          <p class="section-lead" data-i18n="ground.lead"></p>
+        </div>
+
+        <div class="demo-panel" id="challenge" style="margin-top:0;">
+          <div id="ordinal-quiz-root"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open-Source Resources & Citation -->
+    <section class="section" id="resources">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow" data-i18n="resrc.eyebrow">06 · Release &amp; Citation</div>
+          <h2 class="section-title" data-i18n="resrc.title">Resources &amp; BibTeX</h2>
+        </div>
+
+        <div class="resources-grid">
+          <div class="resource-card">
+            <div>
+              <h3 data-i18n="resrc.paper.title">Paper &amp; Preprint</h3>
+              <p data-i18n="resrc.paper.desc"></p>
+            </div>
+            <div>
+              <a class="btn btn-primary" href="https://arxiv.org/html/2508.09524v1" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="hero.btn.arxiv">arXiv Paper</span>
+                <span class="btn-tag">2508.09524</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="resource-card">
+            <div>
+              <h3 data-i18n="resrc.code.title">Code &amp; Toolkit</h3>
+              <p data-i18n="resrc.code.desc"></p>
+            </div>
+            <div>
+              <a id="card-github" class="btn btn-muted" href="#resources" data-pending="github">
+                <span data-i18n="hero.btn.code">Code</span>
+                <span class="btn-tag" data-i18n="hero.btn.soon">Soon</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="resource-card">
+            <div>
+              <h3 data-i18n="resrc.data.title">Dataset (Baidu Netdisk)</h3>
+              <p data-i18n="resrc.data.desc"></p>
+            </div>
+            <div>
+              <a id="card-dataset" class="btn btn-muted" href="#resources" data-pending="baidu">
+                <span data-i18n="hero.btn.dataset">Dataset</span>
+                <span class="btn-tag" data-i18n="hero.btn.soon">Soon</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="bibtex-box" id="citation">
+          <div class="bibtex-header">
+            <span data-i18n="resrc.bib.title">BibTeX Citation</span>
+            <button type="button" class="copy-btn" id="copy-bib-btn" data-i18n="resrc.bib.copy">Copy BibTeX</button>
+          </div>
+<pre id="bibtex-code">@article{wang2025soibench,
+  title   = {Benchmarking Fine-Grained Discriminative Text Guidance for Tracking under Similar-Object Interference},
+  author  = {Wang, Yipei and Hu, Shiyu and Ma, Hongfei and Ma, Yiping and Yin, Xu-Cheng and Zhao, Xin},
+  journal = {arXiv preprint arXiv:2508.09524},
+  year    = {2025},
+  url     = {https://arxiv.org/abs/2508.09524}
+}</pre>
+        </div>
+
+        <p class="ack-line">
+          <strong data-i18n="resrc.ack.title">Acknowledgements</strong> ·
+          <span data-i18n="resrc.ack.body"></span>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span data-i18n="footer.note">SOIBench Project Page · Contact: xinzhao@ustb.edu.cn</span>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Figure viewer">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">×</button>
+      <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Zoomed figure" />
+      <div class="lightbox-cap" id="lightbox-cap"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" defer></script>
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/components/teaser-fig.js"></script>
+  <script src="js/components/l4-explorer.js"></script>
+  <script src="js/components/metrics-board.js"></script>
+  <script src="js/components/case-player.js"></script>
+  <script src="js/components/ordinal-quiz.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

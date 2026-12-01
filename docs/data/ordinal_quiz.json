@@ -1,0 +1,386 @@
+[
+  {
+    "id": "dancer",
+    "seq": "frame_074 #2087",
+    "source": "MGIT",
+    "img": "assets/cases_raw/raw_ordinal_01_dancer.webp",
+    "aspect": 1.7778,
+    "boxes": {
+      "gt": [
+        60.23,
+        49.03,
+        7.58,
+        31.11
+      ],
+      "human": [
+        59.77,
+        48.89,
+        8.28,
+        31.67
+      ],
+      "qwen3_32b": [
+        76.5,
+        46.0,
+        7.5,
+        32.8
+      ],
+      "qwen36_flash": [
+        76.9,
+        45.8,
+        6.2,
+        33.2
+      ]
+    },
+    "options": [
+      {
+        "key": "A",
+        "rect": [
+          60.23,
+          49.03,
+          7.58,
+          31.11
+        ],
+        "is_gt": true
+      },
+      {
+        "key": "B",
+        "rect": [
+          76.5,
+          46.0,
+          7.5,
+          32.8
+        ],
+        "is_gt": false
+      }
+    ],
+    "iou": {
+      "human": 0.9,
+      "qwen3_32b": 0.0,
+      "qwen36_flash": 0.0
+    },
+    "l4_en": "The target is located on the right side of the screen, third from right to left.",
+    "l4_zh": "目标位于画面右侧，从右往左数第三个。",
+    "note_en": "Both MLLMs pick the second dancer from the right instead of counting past the far-right figure to the third.",
+    "note_zh": "两款顶级 MLLM 均误选了右数第二名舞者，未正确越过最右侧身影数到第三位。"
+  },
+  {
+    "id": "sheep",
+    "seq": "sheep-9 #1478",
+    "source": "LaSOT",
+    "img": "assets/cases_raw/raw_ordinal_02_sheep.webp",
+    "aspect": 1.7778,
+    "boxes": {
+      "gt": [
+        88.91,
+        33.19,
+        5.55,
+        11.11
+      ],
+      "human": [
+        88.93,
+        33.21,
+        5.44,
+        11.28
+      ],
+      "qwen3_32b": [
+        81.9,
+        34.4,
+        5.2,
+        12.4
+      ],
+      "qwen36_flash": [
+        81.9,
+        34.0,
+        5.6,
+        12.8
+      ]
+    },
+    "options": [
+      {
+        "key": "A",
+        "rect": [
+          81.9,
+          34.4,
+          5.2,
+          12.4
+        ],
+        "is_gt": false
+      },
+      {
+        "key": "B",
+        "rect": [
+          88.91,
+          33.19,
+          5.55,
+          11.11
+        ],
+        "is_gt": true
+      }
+    ],
+    "iou": {
+      "human": 0.96,
+      "qwen3_32b": 0.0,
+      "qwen36_flash": 0.0
+    },
+    "l4_en": "The target is located in the row of sheep closest to the camera, the second from left to right.",
+    "l4_zh": "目标位于离镜头最近的一排羊中，从左往右数第二只。",
+    "note_en": "Both models select the first sheep in the foreground row rather than the second one immediately to its right.",
+    "note_zh": "两款模型均错选了前景排第一只羊，而非其紧右侧的第二只目标羊。"
+  },
+  {
+    "id": "robot",
+    "seq": "robot-1 #3546",
+    "source": "LaSOT",
+    "img": "assets/cases_raw/raw_ordinal_03_robot.webp",
+    "aspect": 1.7778,
+    "boxes": {
+      "gt": [
+        54.06,
+        31.39,
+        4.53,
+        25.56
+      ],
+      "human": [
+        53.55,
+        31.21,
+        4.94,
+        25.29
+      ],
+      "qwen3_32b": [
+        50.4,
+        50.0,
+        8.6,
+        33.3
+      ],
+      "qwen36_flash": [
+        50.3,
+        49.7,
+        8.3,
+        32.4
+      ]
+    },
+    "options": [
+      {
+        "key": "A",
+        "rect": [
+          54.06,
+          31.39,
+          4.53,
+          25.56
+        ],
+        "is_gt": true
+      },
+      {
+        "key": "B",
+        "rect": [
+          50.4,
+          50.0,
+          8.6,
+          33.3
+        ],
+        "is_gt": false
+      }
+    ],
+    "iou": {
+      "human": 0.86,
+      "qwen3_32b": 0.08,
+      "qwen36_flash": 0.09
+    },
+    "l4_en": "The target is located on the right side of the screen, fifth from left to right.",
+    "l4_zh": "目标位于画面右侧，从左往右数第五个机器人。",
+    "note_en": "Both models drift to the closer foreground robot slightly to the left, confusing overlapping horizontal order.",
+    "note_zh": "两款模型均被近景稍偏左的机器人吸引，在前后遮挡的横向排序中出现计数错位。"
+  },
+  {
+    "id": "bottle",
+    "seq": "bottle-12 #370",
+    "source": "LaSOT",
+    "img": "assets/cases_raw/raw_ordinal_04_bottle.webp",
+    "aspect": 1.7778,
+    "boxes": {
+      "gt": [
+        65.39,
+        16.11,
+        2.19,
+        18.47
+      ],
+      "human": [
+        65.08,
+        15.9,
+        2.34,
+        18.61
+      ],
+      "qwen3_32b": [
+        69.7,
+        17.1,
+        3.0,
+        16.9
+      ],
+      "qwen36_flash": [
+        69.7,
+        17.4,
+        2.8,
+        16.6
+      ]
+    },
+    "options": [
+      {
+        "key": "A",
+        "rect": [
+          65.39,
+          16.11,
+          2.19,
+          18.47
+        ],
+        "is_gt": true
+      },
+      {
+        "key": "B",
+        "rect": [
+          69.7,
+          17.1,
+          3.0,
+          16.9
+        ],
+        "is_gt": false
+      }
+    ],
+    "iou": {
+      "human": 0.8,
+      "qwen3_32b": 0.0,
+      "qwen36_flash": 0.0
+    },
+    "l4_en": "The target is located fourth from right to left in the upper row of bottles, and is partially obscured by a person wearing black clothes in the middle of the picture. There are two green bottles and a white bottle on the right side of it.",
+    "l4_zh": "目标位于上排瓶子中从右往左第四个，被画面中央穿黑衣的行人部分遮挡，其右侧有两个绿瓶和一个白瓶。",
+    "note_en": "Despite naming both the ordinal index and the exact neighbor count (two green + one white on its right), both MLLMs pick the adjacent unoccluded green bottle.",
+    "note_zh": "尽管 L4 同时给出了右数第四与“右侧有两绿一白”的双重计数线索，两款模型仍误选了相邻未遮挡的绿瓶。"
+  },
+  {
+    "id": "elephant",
+    "seq": "elephant-12 #395",
+    "source": "LaSOT",
+    "img": "assets/cases_raw/raw_ordinal_05_elephant.webp",
+    "aspect": 1.7778,
+    "boxes": {
+      "gt": [
+        5.94,
+        15.97,
+        10.47,
+        15.97
+      ],
+      "human": [
+        6.06,
+        15.8,
+        10.12,
+        15.94
+      ],
+      "qwen3_32b": [
+        15.0,
+        15.5,
+        7.8,
+        17.3
+      ],
+      "qwen36_flash": [
+        15.0,
+        16.4,
+        8.7,
+        17.4
+      ]
+    },
+    "options": [
+      {
+        "key": "A",
+        "rect": [
+          5.94,
+          15.97,
+          10.47,
+          15.97
+        ],
+        "is_gt": true
+      },
+      {
+        "key": "B",
+        "rect": [
+          15.0,
+          15.5,
+          7.8,
+          17.3
+        ],
+        "is_gt": false
+      }
+    ],
+    "iou": {
+      "human": 0.94,
+      "qwen3_32b": 0.08,
+      "qwen36_flash": 0.07
+    },
+    "l4_en": "The target is located at the third elephant in the herd from left to right. There is an elephant with a very similar appearance and a smaller elephant to the left. There are two elephants with a very similar appearance to the right of the target.",
+    "l4_zh": "目标位于象群中从左往右数第三头大象；其左侧有一头外形相似的大象和一头小象，右侧有两头外观高度相似的大象。",
+    "note_en": "Both MLLMs miscount the partially visible leftmost elephants and shift one slot right to the fourth elephant.",
+    "note_zh": "两款模型漏计了画面最左端的部分可见大象，整体右移一位错选为第四头大象。"
+  },
+  {
+    "id": "umbrella",
+    "seq": "umbrella-19 #2828",
+    "source": "LaSOT",
+    "img": "assets/cases_raw/raw_ordinal_06_umbrella.webp",
+    "aspect": 1.7778,
+    "boxes": {
+      "gt": [
+        68.36,
+        29.03,
+        3.91,
+        8.19
+      ],
+      "human": [
+        68.14,
+        28.68,
+        4.03,
+        8.38
+      ],
+      "qwen3_32b": [
+        85.2,
+        34.0,
+        6.7,
+        6.0
+      ],
+      "qwen36_flash": [
+        85.3,
+        34.0,
+        6.6,
+        6.6
+      ]
+    },
+    "options": [
+      {
+        "key": "A",
+        "rect": [
+          85.2,
+          34.0,
+          6.7,
+          6.0
+        ],
+        "is_gt": false
+      },
+      {
+        "key": "B",
+        "rect": [
+          68.36,
+          29.03,
+          3.91,
+          8.19
+        ],
+        "is_gt": true
+      }
+    ],
+    "iou": {
+      "human": 0.87,
+      "qwen3_32b": 0.0,
+      "qwen36_flash": 0.0
+    },
+    "l4_en": "The target is located in the upper right corner of the screen, the fourth umbrella from left to right. There are three similar umbrellas on the left and three similar umbrellas on the right.",
+    "l4_zh": "目标位于画面右上区域，是从左往右第四把伞；其左侧有三把相似的伞，右侧也有三把相似的伞。",
+    "note_en": "Both models jump to the sixth umbrella near the right edge, ignoring the exact 3-left / 3-right symmetry.",
+    "note_zh": "两款模型跳选到了靠右边缘的第六把伞，未能利用“左三右三”的精确对称序数关系。"
+  }
+]

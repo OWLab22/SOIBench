@@ -1,0 +1,840 @@
+{
+  "mllmsr": [
+    {
+      "id": "mllmsr_hat1",
+      "seq": "hat-1",
+      "tracker": "SUTrack-B384 (RGB)",
+      "outcome": "success",
+      "badge_en": "Decisive Correction",
+      "badge_zh": "关键纠偏成功",
+      "metric_en": "Sequence IoU: 0.13 (RGB) → 0.36 (+MLLM-SR)",
+      "metric_zh": "整序列 IoU：0.13 (原生 RGB) → 0.36 (+MLLM-SR)",
+      "prompt_meta_en": "MLLM input at #365 (L1 / L2 / L3 / L4, annotated at #365)",
+      "prompt_meta_zh": "第 #365 帧触发 MLLM-SR 定位并写回状态",
+      "text_en": "on a stage / a black hat / Being held and danced by a man in gray clothes / The target is on the right side of the frame, with a highly similar hat to its left",
+      "text_zh": "舞台上 / 一顶黑帽 / 被穿灰衣男子手持舞动 / 目标位于画面右侧，其左侧有一顶高度相似的黑帽",
+      "takeaway_en": "The native RGB tracker drifts onto the left dancer's identical hat and never recovers. At frame #365, MLLM-SR resolves 'right side of the frame' into an explicit box, writes it back into the tracker state, and keeps tracking locked past frame #465.",
+      "takeaway_zh": "原生 RGB 跟踪器飘移到左侧舞者的同款黑帽后彻底丢失目标；第 #365 帧触发 MLLM-SR 后，借助 L4“画面右侧”将显式目标框写回状态，使后续百余帧稳定锁定真目标。",
+      "iou_plot": "assets/cases/case_mllmsr_hat1_iou.webp",
+      "steps": [
+        {
+          "label": "#355 (c−10)",
+          "tag_en": "Drifted",
+          "tag_zh": "已飘移",
+          "img": "assets/cases_raw/raw_case_mllmsr_hat1_f0.webp",
+          "boxes": {
+            "gt": [
+              75.16,
+              56.11,
+              4.45,
+              5.28
+            ],
+            "base": [
+              36.8,
+              38.06,
+              4.45,
+              7.92
+            ],
+            "guided": [
+              36.8,
+              38.06,
+              4.45,
+              7.92
+            ]
+          }
+        },
+        {
+          "label": "#365 (write-back)",
+          "tag_en": "MLLM Rectifies",
+          "tag_zh": "MLLM 写回纠偏",
+          "img": "assets/cases_raw/raw_case_mllmsr_hat1_f1.webp",
+          "highlight": true,
+          "boxes": {
+            "gt": [
+              74.92,
+              50.69,
+              5.16,
+              8.06
+            ],
+            "base": [
+              38.83,
+              55.0,
+              4.3,
+              8.47
+            ],
+            "guided": [
+              38.83,
+              55.0,
+              4.3,
+              8.47
+            ],
+            "mllm": [
+              74.4,
+              49.4,
+              5.2,
+              9.4
+            ]
+          }
+        },
+        {
+          "label": "#375 (c+10)",
+          "tag_en": "Locked On",
+          "tag_zh": "保持锁定",
+          "img": "assets/cases_raw/raw_case_mllmsr_hat1_f2.webp",
+          "boxes": {
+            "gt": [
+              64.77,
+              43.89,
+              5.16,
+              10.56
+            ],
+            "base": [
+              23.59,
+              38.33,
+              4.84,
+              7.5
+            ],
+            "guided": [
+              61.02,
+              44.03,
+              6.88,
+              9.58
+            ]
+          }
+        },
+        {
+          "label": "#395 (c+30)",
+          "tag_en": "Persists",
+          "tag_zh": "持续有效",
+          "img": "assets/cases_raw/raw_case_mllmsr_hat1_f3.webp",
+          "boxes": {
+            "gt": [
+              70.23,
+              28.33,
+              5.55,
+              5.56
+            ],
+            "base": [
+              30.78,
+              41.67,
+              5.62,
+              7.78
+            ],
+            "guided": [
+              70.47,
+              28.33,
+              5.0,
+              4.86
+            ]
+          }
+        },
+        {
+          "label": "#465 (c+100)",
+          "tag_en": "Long-Term Gain",
+          "tag_zh": "长程收益",
+          "img": "assets/cases_raw/raw_case_mllmsr_hat1_f4.webp",
+          "boxes": {
+            "gt": [
+              59.69,
+              10.69,
+              6.17,
+              8.61
+            ],
+            "base": [
+              11.95,
+              17.22,
+              4.38,
+              9.31
+            ],
+            "guided": [
+              11.95,
+              17.08,
+              4.45,
+              10.97
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mllmsr_volleyball13",
+      "seq": "volleyball-13",
+      "tracker": "OSTrack-B256",
+      "outcome": "success",
+      "badge_en": "Decisive Correction",
+      "badge_zh": "长时失跟找回",
+      "metric_en": "Sequence IoU: 0.32 (RGB) → 0.59 (+MLLM-SR)",
+      "metric_zh": "整序列 IoU：0.32 (原生 RGB) → 0.59 (+MLLM-SR)",
+      "prompt_meta_en": "MLLM input at #151 (L1 / L2 / L3 / L4, annotated at #149)",
+      "prompt_meta_zh": "第 #151 帧单次写回找回已失跟 59 帧的小目标",
+      "text_en": "On the volleyball court / A yellow and blue volleyball / Hit in the air by a player wearing green jersey on the right / The target is located above the male referee in gray clothing",
+      "text_zh": "排球场上 / 黄蓝排球 / 被右侧穿绿球衣队员击打到空中 / 目标位于穿灰衣男裁判上方",
+      "takeaway_en": "OSTrack lost the tiny airborne ball 59 frames earlier and could never re-acquire it within its local search region. Full-frame MLLM grounding using the gray-clad referee landmark re-anchors the tracker immediately.",
+      "takeaway_zh": "原生 OSTrack 早在 59 帧前就已丢失空中高速小目标且局部搜索窗无法找回；MLLM-SR 依托“灰衣男裁判上方”全帧重定位并写回状态，后续持续高精度跟踪。",
+      "iou_plot": "assets/cases/case_mllmsr_volleyball13_iou.webp",
+      "steps": [
+        {
+          "label": "#141 (c−10)",
+          "tag_en": "Lost 59 Frames",
+          "tag_zh": "持续失跟",
+          "img": "assets/cases_raw/raw_case_mllmsr_volleyball13_f0.webp",
+          "boxes": {
+            "gt": [
+              64.14,
+              12.92,
+              2.11,
+              4.03
+            ],
+            "base": [
+              64.61,
+              53.19,
+              2.66,
+              4.44
+            ],
+            "guided": [
+              64.61,
+              53.19,
+              2.66,
+              4.44
+            ]
+          }
+        },
+        {
+          "label": "#151 (write-back)",
+          "tag_en": "Re-Anchored",
+          "tag_zh": "全帧找回写回",
+          "img": "assets/cases_raw/raw_case_mllmsr_volleyball13_f1.webp",
+          "highlight": true,
+          "boxes": {
+            "gt": [
+              63.59,
+              11.94,
+              2.34,
+              4.31
+            ],
+            "base": [
+              66.09,
+              55.28,
+              2.58,
+              4.44
+            ],
+            "guided": [
+              66.09,
+              55.28,
+              2.58,
+              4.44
+            ],
+            "mllm": [
+              63.5,
+              13.0,
+              2.3,
+              4.0
+            ]
+          }
+        },
+        {
+          "label": "#161 (c+10)",
+          "tag_en": "Recovered",
+          "tag_zh": "稳定跟踪",
+          "img": "assets/cases_raw/raw_case_mllmsr_volleyball13_f2.webp",
+          "boxes": {
+            "gt": [
+              63.36,
+              30.14,
+              2.27,
+              5.0
+            ],
+            "base": [
+              69.06,
+              51.39,
+              1.95,
+              3.19
+            ],
+            "guided": [
+              63.2,
+              29.86,
+              2.34,
+              4.86
+            ]
+          }
+        },
+        {
+          "label": "#181 (c+30)",
+          "tag_en": "High IoU",
+          "tag_zh": "高 IoU 保持",
+          "img": "assets/cases_raw/raw_case_mllmsr_volleyball13_f3.webp",
+          "boxes": {
+            "gt": [
+              58.52,
+              57.36,
+              2.03,
+              3.75
+            ],
+            "base": [
+              69.14,
+              51.53,
+              1.95,
+              3.06
+            ],
+            "guided": [
+              58.44,
+              57.22,
+              2.27,
+              4.03
+            ]
+          }
+        },
+        {
+          "label": "#251 (c+100)",
+          "tag_en": "Sustained",
+          "tag_zh": "百帧后仍锁定",
+          "img": "assets/cases_raw/raw_case_mllmsr_volleyball13_f4.webp",
+          "boxes": {
+            "gt": [
+              33.05,
+              21.25,
+              2.58,
+              5.0
+            ],
+            "base": [
+              68.91,
+              51.39,
+              1.95,
+              3.19
+            ],
+            "guided": [
+              33.05,
+              20.97,
+              2.58,
+              5.14
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mllmsr_robot1",
+      "seq": "robot-1",
+      "tracker": "ODTrack-B384",
+      "outcome": "failure",
+      "badge_en": "Ordinal Write-Back Failure",
+      "badge_zh": "序数定位写回失误",
+      "metric_en": "Sequence IoU: 0.52 (RGB) → 0.54 (+MLLM-SR)",
+      "metric_zh": "整序列 IoU：0.52 (原生 RGB) → 0.54 (+MLLM-SR)",
+      "prompt_meta_en": "MLLM input at #1321 (L1 / L2 / L3 / L4, annotated at #1314)",
+      "prompt_meta_zh": "第 #1321 帧：MLLM 误读“左数第六”，写回反而带偏",
+      "text_en": "Inside the green football field / A white and gray robot / Standing on a small football field / The target is located sixth from left to right in the football field. There are five highly similar-looking robots to the left.",
+      "text_zh": "绿色足球场内 / 灰白机器人 / 站在小球场上 / 目标位于球场从左往右数第六个，其左侧有五个高度相似的机器人。",
+      "takeaway_en": "State write-back is a double-edged sword: among six look-alike robots, Qwen3-VL-32B fails the ordinal cue ('sixth from left to right') and writes back a foreground distractor, pulling ODTrack off the true target—directly motivating our Section 5.5 ordinal grounding study.",
+      "takeaway_zh": "状态写回本身也会放大错误定位：面对六个相似机器人，Qwen3-VL-32B 误解了“从左往右数第六个”，把前景干扰机器人写回状态反而带偏原本刚找回目标的 ODTrack——这正是文末序数定位瓶颈的直接写照。",
+      "iou_plot": "assets/cases/case_mllmsr_robot1_iou.webp",
+      "steps": [
+        {
+          "label": "#1311 (c−10)",
+          "tag_en": "On Target",
+          "tag_zh": "原本正确",
+          "img": "assets/cases_raw/raw_case_mllmsr_robot1_f0.webp",
+          "boxes": {
+            "gt": [
+              61.88,
+              32.5,
+              6.41,
+              28.06
+            ],
+            "base": [
+              53.59,
+              33.61,
+              8.44,
+              25.56
+            ],
+            "guided": [
+              53.59,
+              33.61,
+              8.44,
+              25.56
+            ]
+          }
+        },
+        {
+          "label": "#1321 (write-back)",
+          "tag_en": "Wrong Ordinal Box",
+          "tag_zh": "序数定位出错",
+          "img": "assets/cases_raw/raw_case_mllmsr_robot1_f1.webp",
+          "highlight": true,
+          "boxes": {
+            "gt": [
+              62.34,
+              31.39,
+              5.31,
+              27.78
+            ],
+            "base": [
+              54.06,
+              32.78,
+              9.22,
+              25.56
+            ],
+            "guided": [
+              54.06,
+              32.78,
+              9.22,
+              25.56
+            ],
+            "mllm": [
+              50.8,
+              70.5,
+              14.2,
+              29.22
+            ]
+          }
+        },
+        {
+          "label": "#1331 (c+10)",
+          "tag_en": "Pulled Off",
+          "tag_zh": "被拉至干扰物",
+          "img": "assets/cases_raw/raw_case_mllmsr_robot1_f2.webp",
+          "boxes": {
+            "gt": [
+              60.78,
+              31.11,
+              5.16,
+              25.28
+            ],
+            "base": [
+              60.31,
+              31.39,
+              5.31,
+              24.44
+            ],
+            "guided": [
+              48.59,
+              63.06,
+              15.0,
+              33.89
+            ]
+          }
+        },
+        {
+          "label": "#1351 (c+30)",
+          "tag_en": "Error Propagates",
+          "tag_zh": "错误延续",
+          "img": "assets/cases_raw/raw_case_mllmsr_robot1_f3.webp",
+          "boxes": {
+            "gt": [
+              57.66,
+              34.44,
+              4.06,
+              18.89
+            ],
+            "base": [
+              57.66,
+              33.89,
+              3.75,
+              19.17
+            ],
+            "guided": [
+              47.03,
+              58.61,
+              9.69,
+              28.06
+            ]
+          }
+        },
+        {
+          "label": "#1421 (c+100)",
+          "tag_en": "Later Recovery",
+          "tag_zh": "后续再修正",
+          "img": "assets/cases_raw/raw_case_mllmsr_robot1_f4.webp",
+          "boxes": {
+            "gt": [
+              55.78,
+              36.94,
+              3.59,
+              17.78
+            ],
+            "base": [
+              55.47,
+              36.39,
+              3.59,
+              19.44
+            ],
+            "guided": [
+              55.47,
+              36.67,
+              3.59,
+              18.89
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "vlt": [
+    {
+      "id": "vlt_gorilla4",
+      "seq": "gorilla-4",
+      "tracker": "JointNLT-B320",
+      "outcome": "success",
+      "badge_en": "SOI Text Helps",
+      "badge_zh": "首轮更新成功纠偏",
+      "metric_en": "Sequence IoU: 0.38 (Original) → 0.54 (SOI text)",
+      "metric_zh": "整序列 IoU：0.38 (原描述) → 0.54 (SOI 文本)",
+      "prompt_meta_en": "First SOI update at #1431 — Original: \"black gorilla playing with other gorillas in the yard of a zoo\"",
+      "prompt_meta_zh": "第 #1431 帧首次加载 SOI 文本（更新前两条轨迹严格一致）",
+      "text_en": "L4 at #1431: \"The target is in the middle of the screen, and there is a baby gorilla below it\"",
+      "text_zh": "L4 (#1431)：“目标位于画面中央，其下方有一只小猩猩。”",
+      "takeaway_en": "Before frame #1431, both runs receive identical Original text and drift onto the baby gorilla. Injecting the L4 cue lifts JointNLT back onto the adult gorilla and sustains high IoU long after L4 expires.",
+      "takeaway_zh": "第 #1431 帧前两路轨迹完全一致且均漂移至小猩猩；注入 L4 后 JointNLT 拉回成年大猩猩并在 L4 过期后继续稳定跟踪。",
+      "iou_plot": "assets/cases/case_vlt_gorilla4_iou.webp",
+      "steps": [
+        {
+          "label": "#1411 (u−20)",
+          "tag_en": "Identical Drift",
+          "tag_zh": "更新前同飘移",
+          "img": "assets/cases/case_vlt_gorilla4_f0.webp"
+        },
+        {
+          "label": "#1431 (update)",
+          "tag_en": "L4 Injected",
+          "tag_zh": "注入 L4 文本",
+          "img": "assets/cases/case_vlt_gorilla4_f1.webp",
+          "highlight": true
+        },
+        {
+          "label": "#1441 (u+10)",
+          "tag_en": "Back on Target",
+          "tag_zh": "成功拉回",
+          "img": "assets/cases/case_vlt_gorilla4_f2.webp"
+        },
+        {
+          "label": "#1491 (u+60)",
+          "tag_en": "Retained",
+          "tag_zh": "持续保持",
+          "img": "assets/cases/case_vlt_gorilla4_f3.webp"
+        },
+        {
+          "label": "#1581 (u+150)",
+          "tag_en": "Stable",
+          "tag_zh": "长程稳定",
+          "img": "assets/cases/case_vlt_gorilla4_f4.webp"
+        }
+      ]
+    },
+    {
+      "id": "vlt_bottle12",
+      "seq": "bottle-12",
+      "tracker": "SUTrack-L384",
+      "outcome": "success",
+      "badge_en": "SOI Text Helps",
+      "badge_zh": "遮挡后成功保持",
+      "metric_en": "Sequence IoU: 0.25 (Original) → 0.79 (SOI text)",
+      "metric_zh": "整序列 IoU：0.25 (原描述) → 0.79 (SOI 文本)",
+      "prompt_meta_en": "First SOI update at #370 — Original: \"bottle hanged in the air\"",
+      "prompt_meta_zh": "第 #370 帧首次更新 — 原描述：“bottle hanged in the air”",
+      "text_en": "L4 at #370: \"The target is located fourth from right to left in the upper row of bottles, and is partially obscured by a person wearing black clothes in the middle of the picture. There are two green bottles and a white bottle on the right side of it.\"",
+      "text_zh": "L4 (#370)：“目标位于上排瓶子中右数第四个，被黑衣行人部分遮挡，右侧有两个绿瓶和一个白瓶。”",
+      "takeaway_en": "SUTrack-L384 is the strongest VLT beneficiary (+1.25 AUC overall, −1.41 without L4). After the pedestrian passes across the bottle rack, L4 helps it stay on the fourth bottle while the Original run drifts left.",
+      "takeaway_zh": "SUTrack-L384 是最受益于 SOI 文本的 VLT（整体 +1.25 AUC，去 L4 跌 −1.41）；行人遮挡经过后，SOI 文本助其稳住目标，原描述则漂移至左侧棕瓶。",
+      "iou_plot": "assets/cases/case_vlt_bottle12_iou.webp",
+      "steps": [
+        {
+          "label": "#360 (u−10)",
+          "tag_en": "Before Occlusion",
+          "tag_zh": "遮挡前一致",
+          "img": "assets/cases/case_vlt_bottle12_f0.webp"
+        },
+        {
+          "label": "#370 (update)",
+          "tag_en": "L4 Active",
+          "tag_zh": "遮挡时注入 L4",
+          "img": "assets/cases/case_vlt_bottle12_f1.webp",
+          "highlight": true
+        },
+        {
+          "label": "#380 (u+10)",
+          "tag_en": "Re-Locks Target",
+          "tag_zh": "重新锁定",
+          "img": "assets/cases/case_vlt_bottle12_f2.webp"
+        },
+        {
+          "label": "#430 (u+60)",
+          "tag_en": "Original Drifts",
+          "tag_zh": "原版已漂移",
+          "img": "assets/cases/case_vlt_bottle12_f3.webp"
+        },
+        {
+          "label": "#520 (u+150)",
+          "tag_en": "IoU +0.54",
+          "tag_zh": "长程大幅胜出",
+          "img": "assets/cases/case_vlt_bottle12_f4.webp"
+        }
+      ]
+    },
+    {
+      "id": "vlt_tank6",
+      "seq": "tank-6",
+      "tracker": "MMTrack-B384",
+      "outcome": "failure",
+      "badge_en": "SOI Text Hurts (Distractor Pull)",
+      "badge_zh": "提及干扰物反被吸引",
+      "metric_en": "Sequence IoU: 0.89 (Original) → 0.86 (SOI text)",
+      "metric_zh": "整序列 IoU：0.89 (原描述) → 0.86 (SOI 文本)",
+      "prompt_meta_en": "First SOI update at #769 — Original: \"tank moving on the ground\"",
+      "prompt_meta_zh": "第 #769 帧首次更新 — 揭示隐式跨模态融合的句法失明",
+      "text_en": "L4 at #769: \"The target is located on the right side of the screen, with the gun barrel facing the left. There is a similar tank in front, closer to the camera, and the target is partially obscured by it.\"",
+      "text_zh": "L4 (#769)：“目标位于画面右侧、炮管朝左；前方更近处有一辆相似坦克将其部分遮挡。”",
+      "takeaway_en": "Naming nearby distractors is unavoidable in contrastive descriptions—but implicit cross-modal fusion responds to object nouns without resolving syntactic roles, pulling MMTrack onto the foreground distractor tank mentioned in L4 (across 12 VLT configs, first updates split 71 won vs. 64 lost).",
+      "takeaway_zh": "判别性描述不可避免会提及近邻干扰物，而 VLT 的隐式特征融合容易只响应名词却不理解主客体句法角色，反而把 MMTrack 拉向 L4 中提到的前景干扰坦克（12 个确定性 VLT 首轮更新胜负几乎五五开：71 胜 vs 64 负）。",
+      "iou_plot": "assets/cases/case_vlt_tank6_iou.webp",
+      "steps": [
+        {
+          "label": "#759 (u−10)",
+          "tag_en": "Crossing",
+          "tag_zh": "交汇瞬间",
+          "img": "assets/cases_raw/raw_case_vlt_tank6_f0.webp",
+          "boxes": {
+            "gt": [
+              64.38,
+              41.94,
+              8.59,
+              6.94
+            ],
+            "base": [
+              56.41,
+              44.58,
+              9.53,
+              7.92
+            ],
+            "guided": [
+              56.41,
+              44.58,
+              9.53,
+              7.92
+            ]
+          }
+        },
+        {
+          "label": "#769 (update)",
+          "tag_en": "L4 Mentions Tank",
+          "tag_zh": "L4 提及近邻坦克",
+          "img": "assets/cases_raw/raw_case_vlt_tank6_f1.webp",
+          "highlight": true,
+          "boxes": {
+            "gt": [
+              65.23,
+              42.5,
+              8.59,
+              6.81
+            ],
+            "base": [
+              63.52,
+              44.72,
+              9.77,
+              8.33
+            ],
+            "guided": [
+              63.52,
+              44.72,
+              9.77,
+              8.33
+            ]
+          }
+        },
+        {
+          "label": "#779 (u+10)",
+          "tag_en": "Pulls to Distractor",
+          "tag_zh": "被吸引至干扰物",
+          "img": "assets/cases_raw/raw_case_vlt_tank6_f2.webp",
+          "boxes": {
+            "gt": [
+              65.16,
+              42.64,
+              8.75,
+              7.22
+            ],
+            "base": [
+              70.0,
+              45.69,
+              9.61,
+              8.19
+            ],
+            "guided": [
+              70.0,
+              45.69,
+              9.69,
+              8.06
+            ]
+          }
+        },
+        {
+          "label": "#799 (u+30)",
+          "tag_en": "Original Recovers",
+          "tag_zh": "原版反而正确",
+          "img": "assets/cases_raw/raw_case_vlt_tank6_f3.webp",
+          "boxes": {
+            "gt": [
+              62.89,
+              43.19,
+              8.59,
+              7.36
+            ],
+            "base": [
+              62.73,
+              43.47,
+              8.67,
+              6.94
+            ],
+            "guided": [
+              81.56,
+              47.22,
+              10.31,
+              8.06
+            ]
+          }
+        },
+        {
+          "label": "#814 (u+45)",
+          "tag_en": "Still Off-Target",
+          "tag_zh": "SOI 版仍偏离",
+          "img": "assets/cases_raw/raw_case_vlt_tank6_f4.webp",
+          "boxes": {
+            "gt": [
+              60.78,
+              44.17,
+              8.44,
+              7.36
+            ],
+            "base": [
+              60.55,
+              44.03,
+              8.59,
+              7.36
+            ],
+            "guided": [
+              89.77,
+              47.92,
+              10.08,
+              8.19
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "oim": [
+    {
+      "id": "oim_bird2",
+      "seq": "bird-2",
+      "tracker": "OSTrack-B384",
+      "outcome": "success",
+      "badge_en": "Corrected & Retained",
+      "badge_zh": "掩蔽纠偏并保持",
+      "metric_en": "LaSOT OIM Diagnostic — OSTrack-B384 (+4.35 AUC overall)",
+      "metric_zh": "LaSOT OIM 诊断 — OSTrack-B384 全集提升 +4.35 AUC",
+      "prompt_meta_en": "Gray region masks the competing penguin while protecting the true target region",
+      "prompt_meta_zh": "灰色掩蔽块覆盖竞争企鹅并保护真目标像素",
+      "text_en": "Masking the distractor penguin at frame #395 immediately snaps OSTrack back onto the true target, demonstrating that visual competition—not inability to represent the target—caused the drift.",
+      "text_zh": "第 #395 帧掩蔽干扰企鹅后，OSTrack 瞬间回归真目标并在后续帧保持，证明失跟并非表征能力缺失，而是多实例身份竞争。",
+      "takeaway_en": "Confirms Requirement 0: external guidance without altering model weights resolves a huge share of SOI errors across all 18 RGB & VLT configurations.",
+      "takeaway_zh": "验证核心洞察：不改网络权重，仅靠外部判别信号即可在 18 个 RGB/VLT 配置上全部挽回大量 SOI 失跟。",
+      "iou_plot": "assets/cases/case_oim_bird2_iou.webp",
+      "steps": [
+        {
+          "label": "#394 (Drift)",
+          "tag_en": "Drifted",
+          "tag_zh": "发生飘移",
+          "img": "assets/cases/case_oim_bird2_f0.webp"
+        },
+        {
+          "label": "#395 (Masked)",
+          "tag_en": "Distractor Masked",
+          "tag_zh": "掩蔽干扰物",
+          "img": "assets/cases/case_oim_bird2_f1.webp",
+          "highlight": true
+        },
+        {
+          "label": "#424 (Later)",
+          "tag_en": "Target Retained",
+          "tag_zh": "后续保持",
+          "img": "assets/cases/case_oim_bird2_f2.webp"
+        }
+      ]
+    },
+    {
+      "id": "oim_rubic19",
+      "seq": "rubicCube-19",
+      "tracker": "SeqTrack-B384",
+      "outcome": "failure",
+      "badge_en": "Limit 1: Doesn't Bind Target",
+      "badge_zh": "局限①：只排他不指代",
+      "metric_en": "Persistent Failure — Shifts onto another similar cube",
+      "metric_zh": "持续失败 — 掩蔽一个魔方后跳向另一个干扰魔方",
+      "prompt_meta_en": "Negative masking tells what to ignore, not which instance is the target",
+      "prompt_meta_zh": "视觉掩蔽只告知“忽略什么”，不能正面指明“谁是目标”",
+      "text_en": "When multiple identical Rubik's cubes appear together, masking the wrong cube simply pushes the tracker onto another distractor cube rather than the true target.",
+      "text_zh": "当多个相似魔方同时出现时，掩蔽当前误选的魔方只会把跟踪器推向另一干扰魔方，无法直接绑定目标实例。",
+      "takeaway_en": "Motivates Principle 2: practical guidance must bind positively to the target instance, not merely suppress one distractor.",
+      "takeaway_zh": "直接引出准则二：实用外部指引必须“正向绑定目标实例”，而非仅做排除式掩蔽。",
+      "iou_plot": "assets/cases/case_oim_rubic19_iou.webp",
+      "steps": [
+        {
+          "label": "#1610 (Masked)",
+          "tag_en": "Shifted",
+          "tag_zh": "跳转干扰物",
+          "img": "assets/cases/case_oim_rubic19_f0.webp"
+        },
+        {
+          "label": "#1625 (Masked)",
+          "tag_en": "Still Wrong",
+          "tag_zh": "继续误选",
+          "img": "assets/cases/case_oim_rubic19_f1.webp",
+          "highlight": true
+        },
+        {
+          "label": "#1639 (Masked)",
+          "tag_en": "No Binding",
+          "tag_zh": "无法锁回",
+          "img": "assets/cases/case_oim_rubic19_f2.webp"
+        }
+      ]
+    },
+    {
+      "id": "oim_turtle8",
+      "seq": "turtle-8",
+      "tracker": "MMTrack-B384",
+      "outcome": "failure",
+      "badge_en": "Limit 2: Reverts Once Unmasked",
+      "badge_zh": "局限②：撤掩蔽即回漂",
+      "metric_en": "Sawtooth IoU — Frame-by-frame alternation after unmasking",
+      "metric_zh": "锯齿状 IoU — 掩蔽帧回归、撤除后立刻回漂",
+      "prompt_meta_en": "Input-only masking never updates the tracker's internal state",
+      "prompt_meta_zh": "仅作用于输入图像，未改写跟踪器内部状态",
+      "text_en": "At #602 masking corrects MMTrack, at #603 lifting the mask immediately reverts it to the distractor turtle, and at #604 masking fixes it again—producing a sawtooth IoU trace.",
+      "text_zh": "第 #602 帧掩蔽成功纠偏，第 #603 帧刚撤除掩蔽就立刻漂回干扰海龟，第 #604 帧再掩蔽再拉回，形成典型锯齿 IoU 曲线。",
+      "takeaway_en": "Motivates Principle 3: guidance must reach and rectify the tracker state so that its effect carries over to later frames.",
+      "takeaway_zh": "直接引出准则三：外部指引必须“写入跟踪器状态”，使单次纠偏的效力延续到后续帧。",
+      "iou_plot": "assets/cases/case_oim_turtle8_iou.webp",
+      "steps": [
+        {
+          "label": "#602 (Masked)",
+          "tag_en": "Corrected",
+          "tag_zh": "掩蔽帧纠偏",
+          "img": "assets/cases/case_oim_turtle8_f0.webp"
+        },
+        {
+          "label": "#603 (Unmasked)",
+          "tag_en": "Drift Recurs",
+          "tag_zh": "撤除即回漂",
+          "img": "assets/cases/case_oim_turtle8_f1.webp",
+          "highlight": true
+        },
+        {
+          "label": "#604 (Masked)",
+          "tag_en": "Re-Corrected",
+          "tag_zh": "再次掩蔽",
+          "img": "assets/cases/case_oim_turtle8_f2.webp"
+        }
+      ]
+    }
+  ]
+}

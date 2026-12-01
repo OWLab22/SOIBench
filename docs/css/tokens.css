@@ -1,0 +1,47 @@
+/* SOIBench Design Tokens — Minimal Academic Editorial System */
+:root {
+  /* Surfaces */
+  --bg-page: #ffffff;
+  --bg-alt: #f7f8fa;
+  --bg-subtle: #f1f3f6;
+  --bg-code: #141923;
+
+  /* Typography & Ink */
+  --ink-primary: #111827;
+  --ink-secondary: #4b5563;
+  --ink-muted: #6b7280;
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+
+  /* Accent & Paper Semantic Colors */
+  --accent: #1d4ed8;
+  --accent-soft: #eff6ff;
+
+  --lvl-orig: #7c3aed;
+  --lvl-orig-bg: #f5f3ff;
+  --lvl-l1: #3b6ea5;
+  --lvl-l1-bg: #eff6ff;
+  --lvl-l2: #2f855a;
+  --lvl-l2-bg: #ecfdf5;
+  --lvl-l3: #b7791f;
+  --lvl-l3-bg: #fffbeb;
+  --lvl-l4: #c2412d;
+  --lvl-l4-bg: #fef2f0;
+
+  --pos: #15803d;
+  --pos-bg: #ecfdf3;
+  --neg: #b91c1c;
+  --neg-bg: #fef2f2;
+
+  /* Fonts */
+  --font-sans: "Plus Jakarta Sans", "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Geometry */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 3px rgba(17, 24, 39, 0.05);
+  --shadow-md: 0 8px 24px rgba(17, 24, 39, 0.07);
+  --max-width: 1000px;
+}
