@@ -23,6 +23,10 @@
 
     const state = { idx: 0, answers: {} };
 
+    if (window.preloadSOIImages) {
+      window.preloadSOIImages(items.map((it) => it.img).filter(Boolean));
+    }
+
     function render() {
       const isZh = (window.getSOILang ? window.getSOILang() : "en") === "zh";
       const item = items[state.idx];
@@ -66,7 +70,7 @@
         <div class="quiz-grid">
           <div>
             <div class="quiz-canvas-wrap">
-              <img src="${item.img}" alt="${item.seq}" />
+              <img src="${window.resolveSOIAsset ? window.resolveSOIAsset(item.img) : item.img}" data-orig-src="${item.img}" alt="${item.seq}" />
               <span class="raw-seq-badge">${item.seq}</span>
               ${revealSVG}
               ${
@@ -162,6 +166,7 @@
       if (nb) nb.addEventListener("click", () => { state.idx = (state.idx + 1) % items.length; render(); });
       const rb = root.querySelector("#quiz-reset-btn");
       if (rb) rb.addEventListener("click", () => { state.answers = {}; state.idx = 0; render(); });
+      if (window.wireResilientImages) window.wireResilientImages(root);
     }
 
     render();

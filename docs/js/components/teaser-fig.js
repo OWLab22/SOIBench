@@ -34,7 +34,7 @@
     return `
       <div class="teaser-frame-card${borderCls}">
         <div class="teaser-frame-media">
-          <img src="${img}" alt="${frameBadge || "Tracking frame"}" />
+          <img src="${window.resolveSOIAsset ? window.resolveSOIAsset(img) : img}" data-orig-src="${img}" alt="${frameBadge || "Tracking frame"}" />
           <svg class="teaser-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <pattern id="oim-hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -414,6 +414,7 @@
           render();
         })
       );
+      if (window.wireResilientImages) window.wireResilientImages(root);
     }
 
     render();

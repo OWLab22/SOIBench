@@ -77,6 +77,12 @@
       showGT: true,
     };
 
+    if (window.preloadSOIImages) {
+      const imgs = [];
+      data.forEach((s) => (s.frames || []).forEach((f) => { if (f.img) imgs.push(f.img); }));
+      window.preloadSOIImages(imgs);
+    }
+
     function render() {
       const lang = window.getSOILang ? window.getSOILang() : "en";
       const isZh = lang === "zh";
@@ -140,7 +146,7 @@
         <div class="explorer-grid">
           <div>
             <div class="explorer-main-img">
-              <img src="${fr.img}" alt="${seq.title_en} ${fr.frame}" />
+              <img src="${window.resolveSOIAsset ? window.resolveSOIAsset(fr.img) : fr.img}" data-orig-src="${fr.img}" alt="${seq.title_en} ${fr.frame}" />
               ${state.showGT ? gtSvg(fr.gt, 2.0) : ""}
               <span class="raw-seq-badge">${fr.frame}</span>
               <button type="button" class="gt-toggle-chip ${state.showGT ? "on" : ""}" id="l4-gt-toggle">
@@ -152,7 +158,7 @@
                 .map(
                   (f, idx) => `
                 <button type="button" class="frame-thumb ${idx === state.frameIdx ? "active" : ""}" data-fr="${idx}">
-                  <img src="${f.img}" alt="${f.frame}" />
+                  <img src="${window.resolveSOIAsset ? window.resolveSOIAsset(f.img) : f.img}" data-orig-src="${f.img}" alt="${f.frame}" />
                   ${state.showGT ? gtSvg(f.gt, 1.3) : ""}
                   <span>${f.frame}</span>
                 </button>`
@@ -243,6 +249,7 @@
       if (gtBtn) gtBtn.addEventListener("click", () => { state.showGT = !state.showGT; render(); });
       const clr = root.querySelector("#clear-noise-pill");
       if (clr) clr.addEventListener("click", () => { state.noisePct = 0; render(); });
+      if (window.wireResilientImages) window.wireResilientImages(root);
     }
 
     render();

@@ -31,6 +31,20 @@
 
     const state = { idx: 0, stepIdx: 1, playing: false, timer: null };
 
+    // Preload landing frames + IoU traces for all 4 cases first, then remaining playback frames
+    if (window.preloadSOIImages) {
+      const priority = [];
+      const rest = [];
+      curated.forEach((item) => {
+        if (item.steps && item.steps[1]) priority.push(item.steps[1].img);
+        if (item.iou_plot) priority.push(item.iou_plot);
+        (item.steps || []).forEach((s, i) => {
+          if (i !== 1 && s.img) rest.push(s.img);
+        });
+      });
+      window.preloadSOIImages([...priority, ...rest]);
+    }
+
     function stopPlay() {
       state.playing = false;
       if (state.timer) {
@@ -117,7 +131,7 @@
             </div>
 
             <div class="case-main-frame">
-              <img src="${st.img}" alt="${c.seq} ${st.label}" />
+              <img src="${window.resolveSOIAsset ? window.resolveSOIAsset(st.img) : st.img}" data-orig-src="${st.img}" alt="${c.seq} ${st.label}" />
               ${overlaySVG}
               <span class="raw-seq-badge">${st.label.split(" ")[0]}</span>
             </div>
@@ -152,7 +166,7 @@
             </div>
 
             <div class="iou-trace-wrap figure-img-wrap" data-lightbox="${c.iou_plot}" data-caption="${c.seq} — ${isZh ? c.metric_zh : c.metric_en}">
-              <img src="${c.iou_plot}" alt="${c.seq} IoU trace" />
+              <img src="${window.resolveSOIAsset ? window.resolveSOIAsset(c.iou_plot) : c.iou_plot}" data-orig-src="${c.iou_plot}" alt="${c.seq} IoU trace" />
               <span class="zoom-pill">${isZh ? "点击放大" : "Zoom"}</span>
             </div>
 
@@ -179,6 +193,7 @@
       );
       const pb = root.querySelector("#case-play-btn");
       if (pb) pb.addEventListener("click", togglePlay);
+      if (window.wireResilientImages) window.wireResilientImages(root);
     }
 
     render();
