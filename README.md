@@ -4,14 +4,15 @@
 
 ### Benchmarking Fine-Grained Discriminative Text Guidance for Tracking under Similar-Object Interference
 
-**Yipei Wang**<sup>1,2†</sup> · **Shiyu Hu**<sup>3†</sup> · **Hongfei Ma**<sup>1</sup> · **Yiping Ma**<sup>4</sup> · **Xu-Cheng Yin**<sup>1</sup> · **Xin Zhao**<sup>1*</sup>
+**Yipei Wang**<sup>1,2†</sup> · **Shiyu Hu**<sup>3†</sup> · **Hongfei Ma**<sup>1</sup> · **Yiping Ma**<sup>4</sup> · **Jungong Han**<sup>5</sup> · **Haibin Ling**<sup>6</sup> · **Xin Zhao**<sup>1*</sup> · **Xu-Cheng Yin**<sup>1</sup>
 
-<sup>1</sup> University of Science and Technology Beijing &nbsp;·&nbsp; <sup>2</sup> Southeast University &nbsp;·&nbsp; <sup>3</sup> Nanyang Technological University &nbsp;·&nbsp; <sup>4</sup> East China Normal University  
+<sup>1</sup> University of Science and Technology Beijing &nbsp;·&nbsp; <sup>2</sup> Southeast University &nbsp;·&nbsp; <sup>3</sup> Nanyang Technological University &nbsp;·&nbsp; <sup>4</sup> East China Normal University &nbsp;·&nbsp; <sup>5</sup> Tsinghua University &nbsp;·&nbsp; <sup>6</sup> Westlake University  
 <sup>†</sup> Equal contribution &nbsp;·&nbsp; <sup>*</sup> Corresponding author: `xinzhao@ustb.edu.cn`
 
 [![Project Page](https://img.shields.io/badge/Project_Page-Interactive_Demo-c2412d?style=for-the-badge)](https://owlab22.github.io/SOIBench/)
 [![arXiv](https://img.shields.io/badge/arXiv-2508.09524-b31b1b?style=for-the-badge)](https://arxiv.org/html/2508.09524v1)
-[![Dataset](https://img.shields.io/badge/Dataset-Baidu_Netdisk_(Coming_Soon)-2563eb?style=for-the-badge)](#dataset--release-status)
+[![Raw Results](https://img.shields.io/badge/Raw_Results-ModelScope-624aff?style=for-the-badge)](https://www.modelscope.ai/datasets/OWLab22/SOIBench-Raw-Results)
+[![Annotations](https://img.shields.io/badge/Annotations-ModelScope_(Coming_Soon)-2563eb?style=for-the-badge)](#dataset--release-status)
 [![License](https://img.shields.io/badge/License-MIT-15803d?style=for-the-badge)](./LICENSE)
 
 </div>
@@ -153,7 +154,8 @@ See [`adapters/README.md`](./adapters/README.md) for 5–15 line integration exa
 - [x] **Interactive Project Page** (`docs/` → [owlab22.github.io/SOIBench](https://owlab22.github.io/SOIBench/))
 - [x] **arXiv Preprint** ([arXiv:2508.09524](https://arxiv.org/html/2508.09524v1), updated revision coming soon)
 - [x] **Lightweight Evaluation Toolkit & Baselines** (`soibench/`, `adapters/`, `scripts/`, `configs/`, `tests/`)
-- [ ] **SOIBench Annotations & Raw Trajectory Archives** (253 sequences, 13,964 SOI frames, 5,560 L1–L4 verified keyframes + blind human boxes, hosted on Baidu Netdisk — download link will be posted here)
+- [x] **Sanitized v1.0 Raw Trajectory & Grounding Archives** (`OWLab22/SOIBench-Raw-Results` on [ModelScope](https://www.modelscope.ai/datasets/OWLab22/SOIBench-Raw-Results): 14 VLT × 8 protocols, 10 MLLM-SR × 8 protocols + write-backs, 15 OIM runs, and text-stripped 5,560-keyframe MLLM grounding boxes)
+- [ ] **SOIBench Annotations (`v1.0-paper` & Refined Public Edition)** (253 sequences, 13,964 SOI frames, 5,560 L1–L4 verified keyframes + blind human boxes — to be released on ModelScope under `OWLab22`)
 
 Source video frames come from the official releases of [LaSOT](https://vision.cs.stonybrook.edu/~lasot/), [TNL2K](https://sites.google.com/view/langtrackbenchmark/), and [MGIT](http://videocube.aitestunion.com/).
 
@@ -164,7 +166,7 @@ Source video frames come from the official releases of [LaSOT](https://vision.cs
 ```bibtex
 @article{wang2025soibench,
   title   = {Benchmarking Fine-Grained Discriminative Text Guidance for Tracking under Similar-Object Interference},
-  author  = {Wang, Yipei and Hu, Shiyu and Ma, Hongfei and Ma, Yiping and Yin, Xu-Cheng and Zhao, Xin},
+  author  = {Wang, Yipei and Hu, Shiyu and Ma, Hongfei and Ma, Yiping and Han, Jungong and Ling, Haibin and Zhao, Xin and Yin, Xu-Cheng},
   journal = {arXiv preprint arXiv:2508.09524},
   year    = {2025},
   url     = {https://arxiv.org/abs/2508.09524}
